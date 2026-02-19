@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For Cute Sunshine 🌸</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 360px;
+            position: relative;
+        }
+
+        h1 {
+            color: #ff4d88;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .buttons {
+            margin-top: 30px;
+            position: relative;
+            height: 100px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            position: absolute;
+            transition: 0.3s ease;
+        }
+
+        #yesBtn {
+            background: #ff4d88;
+            color: white;
+            left: 40px;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background: #ff1e6e;
+        }
+
+        #noBtn {
+            background: #ddd;
+            left: 200px;
+        }
+
+        #popup {
+            display: none;
+            margin-top: 20px;
+            color: #ff4d88;
+            font-weight: bold;
+        }
+
+        /* Floating Hearts */
+        .heart {
+            position: absolute;
+            color: rgba(255, 77, 136, 0.3);
+            font-size: 20px;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            from { transform: translateY(100vh); }
+            to { transform: translateY(-10vh); }
+        }
+    </style>
+</head>
+<body>
+
+<audio id="bgMusic" autoplay loop>
+    <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<div class="card">
+    <h1>Heyyyyy Cute Sunshine 🌸</h1>
+    <p>
+        I know you’re busy with exams 📚  
+        So I made this little page just to make you smile 😊  
+        When you get free… can we talk for a while?
+    </p>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes, of course 💖</button>
+        <button id="noBtn">No 🙈</button>
+    </div>
+
+    <div id="popup">
+        Aww 💕 I knew you’re sweet!  
+        Opening WhatsApp...
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const popup = document.getElementById("popup");
+
+    noBtn.addEventListener("mouseover", function() {
+        const x = Math.random() * 200;
+        const y = Math.random() * 80;
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    yesBtn.addEventListener("click", function() {
+        popup.style.display = "block";
+        setTimeout(function() {
+            window.location.href = "https://wa.me/919242935495";
+        }, 2000);
+    });
+
+    // Create floating hearts
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }, 800);
+</script>
+
+</body>
+</html>
